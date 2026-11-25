@@ -2,9 +2,12 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-
+import 'package:package_info_plus/package_info_plus.dart';
 import 'configuracoes.dart';
 import 'drive_service.dart';
+import 'info_app.dart';
+import 'pagina_legal.dart';
+import 'textos_legais.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -85,8 +88,27 @@ class _LinkScreenState extends State<LinkScreen> {
   bool _enviando = false;
   double? _progresso;
   String? _nomeArquivoEnviado;
+  String _versao = '';
 
   Configuracoes get _c => widget.config;
+
+  @override
+  void initState() {
+    super.initState();
+    _carregarVersao();
+  }
+
+  /// lê a versão real do app
+  Future<void> _carregarVersao() async {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      if (mounted) {
+        setState(() => _versao = '${info.version} (${info.buildNumber})');
+      }
+    } catch (e) {
+      debugPrint('Não foi possível ler a versão: $e');
+    }
+  }
 
   @override
   void dispose() {
@@ -210,6 +232,15 @@ class _LinkScreenState extends State<LinkScreen> {
     }
   }
 
+  /// Fecha o menu e abre a política de privacidade ou os termos de uso.
+  void _abrirDocumento(DocumentoLegal documento) {
+    Navigator.pop(context);
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => PaginaLegal(documento: documento)),
+    );
+  }
+
   /// Menu lateral
   Widget _menuLateral() {
     final textos = Theme.of(context).textTheme;
@@ -264,6 +295,28 @@ class _LinkScreenState extends State<LinkScreen> {
                     : null,
               ),
             ),
+            const SizedBox(height: 28),
+            Text(_c.t('sobre'), style: textos.titleSmall),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.privacy_tip_outlined),
+              title: Text(_c.t('politica_privacidade')),
+              onTap: () => _abrirDocumento(TextosLegais.privacidade(_c.idioma)),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.description_outlined),
+              title: Text(_c.t('termos_uso')),
+              onTap: () => _abrirDocumento(TextosLegais.termos(_c.idioma)),
+            ),
+            const SizedBox(height: 12),
+            const Divider(),
+            const SizedBox(height: 8),
+            Text('Taglig', style: textos.titleSmall),
+            if (_versao.isNotEmpty)
+              Text('${_c.t('versao')} $_versao', style: textos.bodySmall),
+            Text('© ${DateTime.now().year} $nomeDesenvolvedor',
+                style: textos.bodySmall),
           ],
         ),
       ),

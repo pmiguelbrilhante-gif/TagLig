@@ -1,6 +1,6 @@
-# TagCash
+# Taglig
 
-Compartilhe um link com outro celular **só encostando um no outro**. O TagCash usa NFC para entregar o endereço, e a pessoa que recebe **não precisa ter o app instalado**.
+Compartilhe um link, ou um arquivo, com outro celular **só encostando um no outro**. O Taglig usa NFC para entregar o endereço, e a pessoa que recebe **não precisa ter o app instalado**.
 
 ## Visão geral
 
@@ -8,24 +8,35 @@ O celular que compartilha passa a se comportar como uma **tag NFC** com o link g
 
 | | Quem compartilha | Quem recebe |
 |---|---|---|
-| Precisa do TagCash? | Sim | Não |
+| Precisa do Taglig? | Sim | Não |
 | Sistema | Android com NFC e suporte a HCE | Android ou iPhone com NFC |
 | O que acontece | O app emula a tag com o link | O sistema lê a tag e abre o link ou mostra uma notificação |
 
-O app envia **links**. Para compartilhar um arquivo, suba-o num serviço de nuvem (Google Drive, por exemplo) e compartilhe o link dele.
+Para compartilhar um **arquivo**, o app o envia ao **seu Google Drive** e gera o link automaticamente.
 
 ## Como usar
 
 ### Compartilhar um link
 
 1. Ative o **NFC** nas configurações do celular.
-2. Abra o TagCash e cole ou digite o link no campo **Link**. Se faltar o `https://`, o app acrescenta sozinho.
+2. Abra o Taglig e cole ou digite o link no campo **Link**. Se faltar o `https://`, o app acrescenta sozinho.
 3. Toque em **Compartilhar por NFC**.
 4. Com a **tela ligada e desbloqueada**, encoste a traseira do seu celular na traseira do outro. A antena NFC costuma ficar perto da câmera ou no centro do aparelho, e pode ser preciso mexer um pouco até conectar.
 5. Para encerrar, toque em **Compartilhando... toque para parar**.
 
 > O limite é de cerca de 250 caracteres por link.
 
+### Compartilhar um arquivo
+
+1. Toque em **Escolher arquivo (Google Drive)** e escolha o arquivo.
+2. Confirme o aviso e, na primeira vez, entre com a sua conta Google.
+3. Quando o envio terminar, o link aparece no campo e o compartilhamento por NFC começa sozinho.
+
+> O arquivo fica no **seu** Drive e acessível a quem tiver o link. Para remover o acesso, apague o arquivo ou mude o compartilhamento dele no Drive.
+
+### Menu lateral
+
+O ícone de três tracinhos abre as configurações: tema **claro** ou **escuro**, idioma (**Português**, **English** e **Español**), conta Google e a seção **Sobre**, com a Política de Privacidade, os Termos de Uso e a versão do app.
 
 ### O que a outra pessoa vê
 
@@ -40,16 +51,22 @@ O app envia **links**. Para compartilhar um arquivo, suba-o num serviço de nuve
 
 - Celular **Android** com NFC e suporte a emulação de cartão (HCE).
 - NFC ligado.
+- Para enviar arquivos: internet e uma conta Google.
 
 iPhone não pode compartilhar, porque o iOS não permite que apps emulem tags NFC dessa forma. iPhone pode apenas receber, pelo sistema.
-
 
 ## Estrutura do projeto
 
 ```
-TagCash/
+Taglig/
   lib/
-    main.dart                      Interface com o Flutter
+    main.dart                      Interface, menu lateral e temas
+    configuracoes.dart             Tema, idioma e textos traduzidos
+    drive_service.dart             Login Google e envio ao Drive
+    google_config.dart             ID do cliente OAuth
+    pagina_legal.dart              Tela da política e dos termos
+    textos_legais.dart             Textos da política e dos termos
+    info_app.dart                  Nome do desenvolvedor
   android/app/src/main/
     AndroidManifest.xml            Permissões e registro do serviço HCE
     kotlin/com/example/nfc_share/
@@ -59,6 +76,8 @@ TagCash/
         xml/apduservice.xml        Declaração do AID do serviço
         values/strings.xml         Textos do serviço NFC
   assets/icon/                     Imagem do ícone do app
-  pubspec.yaml                     Dependências e configuração do ícone
+  PRIVACY_POLICY.md                Política de Privacidade
+  TERMS_OF_USE.md                  Termos de Uso
+  pubspec.yaml                     Versão, dependências e ícone
   README.md
 ```
