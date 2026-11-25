@@ -1,46 +1,97 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
-void main() {
-  runApp(const NfcShareApp());
+import 'configuracoes.dart';
+import 'drive_service.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final config = await Configuracoes.carregar();
+  runApp(TagligApp(config: config));
 }
 
-class NfcShareApp extends StatelessWidget {
-  const NfcShareApp({super.key});
+class TagligApp extends StatelessWidget {
+  const TagligApp({super.key, required this.config});
+
+  final Configuracoes config;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'TagCash',
-      debugShowCheckedModeBanner: false,
-      themeMode: ThemeMode.dark,
-      darkTheme: ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.dark,
-        colorSchemeSeed: Colors.blue,
-      ),
-      home: const LinkScreen(),
+    return ListenableBuilder(
+      listenable: config,
+      builder: (context, _) {
+        return MaterialApp(
+          title: 'Taglig',
+          debugShowCheckedModeBanner: false,
+          themeMode: config.tema,
+          theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.blue),
+          darkTheme: _temaPreto(),
+          locale: config.locale,
+          supportedLocales: const [Locale('pt'), Locale('en'), Locale('es')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: LinkScreen(config: config),
+        );
+      },
     );
   }
 }
 
+/// tema escuro
+ThemeData _temaPreto() {
+  final base = ColorScheme.fromSeed(
+    seedColor: Colors.blue,
+    brightness: Brightness.dark,
+  );
+  final esquema = base.copyWith(
+    surface: Colors.black,
+    surfaceContainerLowest: Colors.black,
+    surfaceContainerLow: const Color(0xFF0C0C0C),
+    surfaceContainer: const Color(0xFF111111),
+    surfaceContainerHigh: const Color(0xFF161616),
+    surfaceContainerHighest: const Color(0xFF1C1C1C),
+  );
+  return ThemeData(
+    useMaterial3: true,
+    colorScheme: esquema,
+    scaffoldBackgroundColor: Colors.black,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Colors.black,
+      surfaceTintColor: Colors.transparent,
+    ),
+    drawerTheme: const DrawerThemeData(
+      backgroundColor: Colors.black,
+      surfaceTintColor: Colors.transparent,
+    ),
+  );
+}
+
 class LinkScreen extends StatefulWidget {
-  const LinkScreen({super.key});
+  const LinkScreen({super.key, required this.config});
+
+  final Configuracoes config;
 
   @override
   State<LinkScreen> createState() => _LinkScreenState();
 }
 
 class _LinkScreenState extends State<LinkScreen> {
-  
   static const MethodChannel _hce = MethodChannel('nfc_share/hce');
 
   final TextEditingController _urlController = TextEditingController();
+  final DriveService _drive = DriveService();
   bool _compartilhando = false;
+  bool _enviando = false;
+  double? _progresso;
+  String? _nomeArquivoEnviado;
+
+  Configuracoes get _c => widget.config;
 
   @override
   void dispose() {
     _urlController.dispose();
+    _drive.dispose();
     _hce.invokeMethod('clear');
     super.dispose();
   }
@@ -55,7 +106,7 @@ class _LinkScreenState extends State<LinkScreen> {
   Future<void> _iniciarCompartilhamento() async {
     final texto = _urlController.text.trim();
     if (texto.isEmpty) {
-      _aviso('Digite ou cole um link primeiro.');
+      _aviso(_c.t('aviso_vazio'));
       return;
     }
     final link = texto.contains('://') ? texto : 'https://$texto';
@@ -63,20 +114,20 @@ class _LinkScreenState extends State<LinkScreen> {
     try {
       final suportado = await _hce.invokeMethod<bool>('isHceSupported') ?? false;
       if (!suportado) {
-        _aviso('Este aparelho não suporta emulação de cartão NFC (HCE).');
+        _aviso(_c.t('aviso_sem_hce'));
         return;
       }
       final ligado = await _hce.invokeMethod<bool>('isNfcEnabled') ?? false;
       if (!ligado) {
-        _aviso('O NFC está desligado. Ative nas configurações do celular.');
+        _aviso(_c.t('aviso_nfc_desligado'));
         return;
       }
       await _hce.invokeMethod('setUrl', {'url': link});
       if (!mounted) return;
       setState(() => _compartilhando = true);
-      _aviso('Pronto! Encoste a traseira deste celular no outro.');
+      _aviso(_c.t('aviso_pronto'));
     } on PlatformException catch (e) {
-      _aviso(e.message ?? 'Erro ao preparar o NFC.');
+      _aviso(e.message ?? _c.t('aviso_erro'));
     }
   }
 
@@ -86,10 +137,144 @@ class _LinkScreenState extends State<LinkScreen> {
     setState(() => _compartilhando = false);
   }
 
+  String _mensagemErro(DriveErro e) {
+    debugPrint('Erro do Drive: $e');
+    switch (e.codigo) {
+      case 'config':
+        return _c.t('erro_config');
+      case 'cancelado':
+        return _c.t('erro_cancelado');
+      case 'login':
+        return _c.t('erro_login');
+      default:
+        return _c.t('erro_upload');
+    }
+  }
+
+  /// aqui a criatura escolhe um arquivo, envia pro drive e já compartilha o link
+  Future<void> _enviarArquivo() async {
+    if (_enviando) return;
+
+    final arquivo = await FilePicker.pickFile();
+    if (arquivo == null || !mounted) return;
+
+    final confirmou = await showDialog<bool>(
+      context: context,
+      builder: (contexto) => AlertDialog(
+        title: Text(_c.t('confirma_titulo')),
+        content: Text(_c.t('confirma_texto').replaceAll('{nome}', arquivo.name)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(contexto, false),
+            child: Text(_c.t('cancelar')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(contexto, true),
+            child: Text(_c.t('continuar')),
+          ),
+        ],
+      ),
+    );
+    if (confirmou != true || !mounted) return;
+
+    if (_compartilhando) await _pararCompartilhamento();
+    if (!mounted) return;
+    setState(() {
+      _enviando = true;
+      _progresso = 0;
+    });
+
+    try {
+      final link = await _drive.enviarEGerarLink(
+        arquivo,
+        aoProgredir: (p) {
+          if (mounted) setState(() => _progresso = p);
+        },
+      );
+      if (!mounted) return;
+      _urlController.text = link;
+      setState(() => _nomeArquivoEnviado = arquivo.name);
+      await _iniciarCompartilhamento();
+    } on DriveErro catch (e) {
+      _aviso(_mensagemErro(e));
+    } catch (e) {
+      debugPrint('Erro inesperado no envio: $e');
+      _aviso(_c.t('erro_upload'));
+    } finally {
+      if (mounted) {
+        setState(() {
+          _enviando = false;
+          _progresso = null;
+        });
+      }
+    }
+  }
+
+  /// Menu lateral
+  Widget _menuLateral() {
+    final textos = Theme.of(context).textTheme;
+    return Drawer(
+      child: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            Text(_c.t('configuracoes'), style: textos.titleLarge),
+            const SizedBox(height: 28),
+            Text(_c.t('tema'), style: textos.titleSmall),
+            const SizedBox(height: 10),
+            SegmentedButton<ThemeMode>(
+              segments: [
+                ButtonSegment(
+                  value: ThemeMode.light,
+                  icon: const Icon(Icons.light_mode),
+                  label: Text(_c.t('claro')),
+                ),
+                ButtonSegment(
+                  value: ThemeMode.dark,
+                  icon: const Icon(Icons.dark_mode),
+                  label: Text(_c.t('escuro')),
+                ),
+              ],
+              selected: {_c.tema},
+              onSelectionChanged: (escolha) => _c.definirTema(escolha.first),
+            ),
+            const SizedBox(height: 28),
+            Text(_c.t('idioma'), style: textos.titleSmall),
+            const SizedBox(height: 4),
+            for (final item in Configuracoes.idiomasSuportados.entries)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(item.value),
+                trailing: item.key == _c.idioma ? const Icon(Icons.check) : null,
+                onTap: () => _c.definirIdioma(item.key),
+              ),
+            const SizedBox(height: 28),
+            Text(_c.t('conta_google'), style: textos.titleSmall),
+            ListenableBuilder(
+              listenable: _drive,
+              builder: (context, _) => ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.account_circle),
+                title: Text(_drive.email ?? _c.t('nao_conectado')),
+                trailing: _drive.conectado
+                    ? TextButton(
+                        onPressed: _drive.sair,
+                        child: Text(_c.t('sair')),
+                      )
+                    : null,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('TagCash'), centerTitle: true),
+      appBar: AppBar(title: const Text('Taglig'), centerTitle: true),
+      drawer: _menuLateral(),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -99,40 +284,66 @@ class _LinkScreenState extends State<LinkScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Compartilhar link',
+                  Text(_c.t('compartilhar_link'),
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 12),
                   TextField(
                     controller: _urlController,
-                    enabled: !_compartilhando,
+                    enabled: !_compartilhando && !_enviando,
                     keyboardType: TextInputType.url,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                      labelText: 'Link',
-                      hintText: 'https://exemplo.com',
+                    decoration: InputDecoration(
+                      border: const OutlineInputBorder(),
+                      labelText: _c.t('campo_link'),
+                      hintText: _c.t('dica_link'),
                     ),
                   ),
                   const SizedBox(height: 12),
                   if (!_compartilhando)
                     FilledButton.icon(
-                      onPressed: _iniciarCompartilhamento,
+                      onPressed: _enviando ? null : _iniciarCompartilhamento,
                       icon: const Icon(Icons.nfc),
-                      label: const Text('Compartilhar por NFC'),
+                      label: Text(_c.t('botao_compartilhar')),
                     )
                   else
                     FilledButton.tonalIcon(
                       onPressed: _pararCompartilhamento,
                       icon: const Icon(Icons.stop),
-                      label: const Text('Compartilhando... toque para parar'),
+                      label: Text(_c.t('botao_parar')),
                     ),
                   if (_compartilhando)
-                    const Padding(
-                      padding: EdgeInsets.only(top: 8),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
                       child: Text(
-                        'Mantenha a tela ligada e encoste a traseira deste celular no outro.',
+                        _c.t('instrucao'),
                         textAlign: TextAlign.center,
                       ),
                     ),
+                  const SizedBox(height: 20),
+                  const Divider(),
+                  const SizedBox(height: 12),
+                  Text(_c.t('arquivo_titulo'),
+                      style: Theme.of(context).textTheme.titleMedium),
+                  const SizedBox(height: 4),
+                  Text(_c.t('arquivo_explica')),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: _enviando ? null : _enviarArquivo,
+                    icon: const Icon(Icons.upload_file),
+                    label: Text(_c.t('botao_arquivo')),
+                  ),
+                  if (_enviando) ...[
+                    const SizedBox(height: 12),
+                    LinearProgressIndicator(value: _progresso),
+                    const SizedBox(height: 4),
+                    Text(_c.t('enviando'), textAlign: TextAlign.center),
+                  ],
+                  if (_nomeArquivoEnviado != null && !_enviando) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      '${_c.t('arquivo_enviado')}: $_nomeArquivoEnviado',
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                 ],
               ),
             ),

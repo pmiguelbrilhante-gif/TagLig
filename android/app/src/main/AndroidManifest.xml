@@ -1,36 +1,35 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Hardware e Permissão do NFC -->
+    <!-- Hardware e permissão do NFC -->
     <uses-feature android:name="android.hardware.nfc" android:required="true" />
     <!-- suporte a emulação de cartão (HCE) -->
     <uses-feature android:name="android.hardware.nfc.hce" android:required="false" />
     <uses-permission android:name="android.permission.NFC" />
 
-    <!-- Permissões de Localização (Exigidas pelo Android para descobrir dispositivos próximos) -->
+    <!-- Permissões de localização -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" android:maxSdkVersion="28" />
 
-    <!-- Permissões de Conexão -->
+    <!-- Conexão -->
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
 
-    <!-- Permissões de Conexão ² -->
+    <!-- Permissões de conexão ² -->
     <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
     <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" />
 
-    <!-- Permissões de Armazenamento  -->
+    <!-- Permissões de armazenamento local e o do drive -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-
-    <!-- Permissões de Armazenamento ² -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-        android:label="TagCash"
+        android:label="TagLig"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
