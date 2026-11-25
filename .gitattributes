@@ -1,0 +1,5 @@
+*.html linguist-detectable=false
+*.css linguist-detectable=false
+*.kotlin linguist-detectable=false
+public/** linguist-documentation
+web/** linguist-vendored
