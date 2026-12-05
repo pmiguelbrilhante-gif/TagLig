@@ -1,9 +1,7 @@
 import 'dart:ui' show PlatformDispatcher;
-
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// guarda o tema e o idioma escolhidos
 class Configuracoes extends ChangeNotifier {
   Configuracoes._(this._prefs, this._tema, this._idioma);
 
@@ -49,7 +47,7 @@ class Configuracoes extends ChangeNotifier {
     await _prefs.setString('idioma', codigo);
   }
 
-  /// se faltar a chave, cai pro inglês.
+  /// cai pro inglês (só se faltar a chave)
   String t(String chave) =>
       _textos[_idioma]?[chave] ?? _textos['en']![chave] ?? chave;
 
@@ -74,6 +72,12 @@ class Configuracoes extends ChangeNotifier {
       'erro_login': 'Não foi possível entrar com o Google.',
       'erro_upload': 'Falha ao enviar o arquivo. Tente de novo.',
       'configuracoes': 'Configurações',
+      'historico_titulo': 'Meus arquivos (pasta Taglig)',
+      'historico_vazio': 'Nenhum arquivo ainda. Os arquivos que você enviar ficam na pasta "Taglig" do seu Drive.',
+      'historico_toque': 'Toque em um arquivo para compartilhar de novo.',
+      'historico_atualizar': 'Atualizar',
+      'preparando_link': 'Preparando link...',
+      'erro_historico': 'Não foi possível carregar os arquivos.',
       'sobre': 'Sobre',
       'politica_privacidade': 'Política de Privacidade',
       'termos_uso': 'Termos de Uso',
@@ -116,6 +120,12 @@ class Configuracoes extends ChangeNotifier {
       'erro_login': 'Could not sign in with Google.',
       'erro_upload': 'Failed to upload the file. Please try again.',
       'configuracoes': 'Settings',
+      'historico_titulo': 'My files (Taglig folder)',
+      'historico_vazio': 'No files yet. Files you upload are kept in the "Taglig" folder in your Drive.',
+      'historico_toque': 'Tap a file to share it again.',
+      'historico_atualizar': 'Refresh',
+      'preparando_link': 'Preparing link...',
+      'erro_historico': 'Could not load the files.',
       'sobre': 'About',
       'politica_privacidade': 'Privacy Policy',
       'termos_uso': 'Terms of Use',
@@ -157,6 +167,12 @@ class Configuracoes extends ChangeNotifier {
       'erro_login': 'No se pudo iniciar sesión con Google.',
       'erro_upload': 'Error al subir el archivo. Inténtalo de nuevo.',
       'configuracoes': 'Configuración',
+      'historico_titulo': 'Mis archivos (carpeta Taglig)',
+      'historico_vazio': 'Aún no hay archivos. Los archivos que subas se guardan en la carpeta "Taglig" de tu Drive.',
+      'historico_toque': 'Toca un archivo para compartirlo de nuevo.',
+      'historico_atualizar': 'Actualizar',
+      'preparando_link': 'Preparando enlace...',
+      'erro_historico': 'No se pudieron cargar los archivos.',
       'sobre': 'Acerca de',
       'politica_privacidade': 'Política de Privacidad',
       'termos_uso': 'Términos de Uso',

@@ -1,4 +1,3 @@
-
 *.class
 *.log
 *.pyc
@@ -12,12 +11,10 @@
 .swiftpm/
 migrate_working_dir/
 
-
 *.iml
 *.ipr
 *.iws
 .idea/
-
 
 **/doc/api/
 **/ios/Flutter/.last_build_id
@@ -28,12 +25,8 @@ migrate_working_dir/
 /build/
 /coverage/
 
-
 app.*.symbols
-
-
 app.*.map.json
-
 
 /android/app/debug
 /android/app/profile

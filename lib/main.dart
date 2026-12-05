@@ -89,6 +89,10 @@ class _LinkScreenState extends State<LinkScreen> {
   double? _progresso;
   String? _nomeArquivoEnviado;
   String _versao = '';
+  String _textoProgresso = '';
+  List<ArquivoDrive>? _historico;
+  bool _carregandoHistorico = false;
+  bool _historicoAberto = false;
 
   Configuracoes get _c => widget.config;
 
@@ -96,6 +100,7 @@ class _LinkScreenState extends State<LinkScreen> {
   void initState() {
     super.initState();
     _carregarVersao();
+    _drive.restaurarSessao();
   }
 
   /// lê a versão real do app
@@ -103,7 +108,7 @@ class _LinkScreenState extends State<LinkScreen> {
     try {
       final info = await PackageInfo.fromPlatform();
       if (mounted) {
-        setState(() => _versao = '${info.version} (${info.buildNumber})');
+        setState(() => _versao = info.version);
       }
     } catch (e) {
       debugPrint('Não foi possível ler a versão: $e');
@@ -173,18 +178,12 @@ class _LinkScreenState extends State<LinkScreen> {
     }
   }
 
-  /// aqui a criatura escolhe um arquivo, envia pro drive e já compartilha o link
-  Future<void> _enviarArquivo() async {
-    if (_enviando) return;
-
-    final arquivo = await FilePicker.pickFile();
-    if (arquivo == null || !mounted) return;
-
+  Future<bool> _confirmarPublico(String nome) async {
     final confirmou = await showDialog<bool>(
       context: context,
       builder: (contexto) => AlertDialog(
         title: Text(_c.t('confirma_titulo')),
-        content: Text(_c.t('confirma_texto').replaceAll('{nome}', arquivo.name)),
+        content: Text(_c.t('confirma_texto').replaceAll('{nome}', nome)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(contexto, false),
@@ -197,13 +196,23 @@ class _LinkScreenState extends State<LinkScreen> {
         ],
       ),
     );
-    if (confirmou != true || !mounted) return;
+    return confirmou == true && mounted;
+  }
+
+  /// aqui o app escolhe um arquivo, envia pro drive e já compartilha o link
+  Future<void> _enviarArquivo() async {
+    if (_enviando) return;
+
+    final arquivo = await FilePicker.pickFile();
+    if (arquivo == null || !mounted) return;
+    if (!await _confirmarPublico(arquivo.name)) return;
 
     if (_compartilhando) await _pararCompartilhamento();
     if (!mounted) return;
     setState(() {
       _enviando = true;
       _progresso = 0;
+      _textoProgresso = _c.t('enviando');
     });
 
     try {
@@ -217,6 +226,7 @@ class _LinkScreenState extends State<LinkScreen> {
       _urlController.text = link;
       setState(() => _nomeArquivoEnviado = arquivo.name);
       await _iniciarCompartilhamento();
+      if (_historicoAberto) _carregarHistorico();
     } on DriveErro catch (e) {
       _aviso(_mensagemErro(e));
     } catch (e) {
@@ -232,7 +242,135 @@ class _LinkScreenState extends State<LinkScreen> {
     }
   }
 
-  /// Fecha o menu e abre a política de privacidade ou os termos de uso.
+  Future<void> _carregarHistorico() async {
+    if (_carregandoHistorico) return;
+    setState(() => _carregandoHistorico = true);
+    try {
+      final lista = await _drive.listarHistorico();
+      if (mounted) setState(() => _historico = lista);
+    } on DriveErro catch (e) {
+      debugPrint('Erro ao listar o histórico: $e');
+      if (e.codigo == 'upload') {
+        _aviso(_c.t('erro_historico'));
+      } else {
+        _aviso(_mensagemErro(e));
+      }
+    } catch (e) {
+      debugPrint('Erro inesperado no histórico: $e');
+      _aviso(_c.t('erro_historico'));
+    } finally {
+      if (mounted) setState(() => _carregandoHistorico = false);
+    }
+  }
+
+  Future<void> _compartilharDoHistorico(ArquivoDrive arquivo) async {
+    if (_enviando) return;
+    if (!await _confirmarPublico(arquivo.nome)) return;
+
+    if (_compartilhando) await _pararCompartilhamento();
+    if (!mounted) return;
+    setState(() {
+      _enviando = true;
+      _progresso = null;
+      _textoProgresso = _c.t('preparando_link');
+    });
+
+    try {
+      final link = await _drive.compartilharExistente(arquivo);
+      if (!mounted) return;
+      _urlController.text = link;
+      setState(() => _nomeArquivoEnviado = arquivo.nome);
+      await _iniciarCompartilhamento();
+    } on DriveErro catch (e) {
+      _aviso(_mensagemErro(e));
+    } catch (e) {
+      debugPrint('Erro inesperado ao compartilhar do histórico: $e');
+      _aviso(_c.t('erro_upload'));
+    } finally {
+      if (mounted) setState(() => _enviando = false);
+    }
+  }
+
+  IconData _iconeDoArquivo(String? tipo) {
+    if (tipo == null) return Icons.insert_drive_file_outlined;
+    if (tipo.startsWith('image/')) return Icons.image_outlined;
+    if (tipo.startsWith('video/')) return Icons.video_file_outlined;
+    if (tipo.startsWith('audio/')) return Icons.audio_file_outlined;
+    if (tipo == 'application/pdf') return Icons.picture_as_pdf_outlined;
+    return Icons.insert_drive_file_outlined;
+  }
+
+  String _descricaoDoArquivo(ArquivoDrive arquivo) {
+    final partes = <String>[];
+
+    final bytes = arquivo.tamanho;
+    if (bytes != null) {
+      if (bytes < 1024) {
+        partes.add('$bytes B');
+      } else if (bytes < 1024 * 1024) {
+        partes.add('${(bytes / 1024).toStringAsFixed(0)} KB');
+      } else {
+        partes.add('${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB');
+      }
+    }
+
+    final data = arquivo.criadoEm;
+    if (data != null) {
+      final dia = data.day.toString().padLeft(2, '0');
+      final mes = data.month.toString().padLeft(2, '0');
+      partes.add(_c.idioma == 'en' ? '$mes/$dia/${data.year}' : '$dia/$mes/${data.year}');
+    }
+    return partes.join(' · ');
+  }
+
+  Widget _secaoHistorico() {
+    final lista = _historico;
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      childrenPadding: EdgeInsets.zero,
+      shape: const Border(),
+      collapsedShape: const Border(),
+      leading: const Icon(Icons.history),
+      title: Text(_c.t('historico_titulo')),
+      onExpansionChanged: (aberto) {
+        _historicoAberto = aberto;
+        if (aberto && lista == null) _carregarHistorico();
+      },
+      children: [
+        if (_carregandoHistorico)
+          const Padding(
+            padding: EdgeInsets.all(16),
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else if (lista == null || lista.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(_c.t('historico_vazio')),
+          )
+        else ...[
+          Text(_c.t('historico_toque'),
+              style: Theme.of(context).textTheme.bodySmall),
+          for (final arquivo in lista)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(_iconeDoArquivo(arquivo.tipo)),
+              title: Text(arquivo.nome, maxLines: 1, overflow: TextOverflow.ellipsis),
+              subtitle: Text(_descricaoDoArquivo(arquivo)),
+              onTap: _enviando ? null : () => _compartilharDoHistorico(arquivo),
+            ),
+        ],
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton.icon(
+            onPressed: _carregandoHistorico ? null : _carregarHistorico,
+            icon: const Icon(Icons.refresh),
+            label: Text(_c.t('historico_atualizar')),
+          ),
+        ),
+      ],
+    );
+  }
+
   void _abrirDocumento(DocumentoLegal documento) {
     Navigator.pop(context);
     Navigator.push(
@@ -289,7 +427,10 @@ class _LinkScreenState extends State<LinkScreen> {
                 title: Text(_drive.email ?? _c.t('nao_conectado')),
                 trailing: _drive.conectado
                     ? TextButton(
-                        onPressed: _drive.sair,
+                        onPressed: () async {
+                          await _drive.sair();
+                          if (mounted) setState(() => _historico = null);
+                        },
                         child: Text(_c.t('sair')),
                       )
                     : null,
@@ -388,7 +529,7 @@ class _LinkScreenState extends State<LinkScreen> {
                     const SizedBox(height: 12),
                     LinearProgressIndicator(value: _progresso),
                     const SizedBox(height: 4),
-                    Text(_c.t('enviando'), textAlign: TextAlign.center),
+                    Text(_textoProgresso, textAlign: TextAlign.center),
                   ],
                   if (_nomeArquivoEnviado != null && !_enviando) ...[
                     const SizedBox(height: 8),
@@ -397,6 +538,8 @@ class _LinkScreenState extends State<LinkScreen> {
                       textAlign: TextAlign.center,
                     ),
                   ],
+                  const SizedBox(height: 4),
+                  _secaoHistorico(),
                 ],
               ),
             ),
