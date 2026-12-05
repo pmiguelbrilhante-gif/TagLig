@@ -8,7 +8,7 @@ Idiomas / Languages / Idiomas: [Português](#português) · [English](#english) 
 
 ### Termos de Uso
 
-_Última atualização: 24/11/2026_
+_Última atualização: 04/12/2026_
 
 #### 1. Aceitação
 
@@ -61,7 +61,7 @@ Dúvidas ou pedidos: https://github.com/pmiguelbrilhante-gif/TagCash/issues
 
 ### Terms of Use
 
-_Last updated: November 24, 2026_
+_Last updated: December 4, 2026_
 
 #### 1. Acceptance
 
@@ -114,7 +114,7 @@ Questions or requests: https://github.com/pmiguelbrilhante-gif/TagCash/issues
 
 ### Términos de Uso
 
-_Última actualización: 24/11/2026_
+_Última actualización: 04/12/2026_
 
 #### 1. Aceptación
 

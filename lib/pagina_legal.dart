@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'textos_legais.dart';
 
-/// a tela que mostra a Política de Privacidade ou os Termos de Uso.
+/// Política de Privacidade e Termos de Uso.
 class PaginaLegal extends StatelessWidget {
   const PaginaLegal({super.key, required this.documento});
 

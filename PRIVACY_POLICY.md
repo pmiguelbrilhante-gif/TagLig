@@ -8,7 +8,7 @@ Idiomas / Languages / Idiomas: [Português](#português) · [English](#english) 
 
 ### Política de Privacidade
 
-_Última atualização: 24/11/2026_
+_Última atualização: 04/12/2026_
 
 #### 1. Sobre esta política
 
@@ -29,6 +29,8 @@ O Taglig não tem servidores próprios, não exige cadastro, não exibe anúncio
 Essas funções só são usadas quando você toca em Escolher arquivo. Ao entrar com a sua conta Google, o app recebe da Google o seu e-mail, mostrado no menu, e um token de acesso temporário. O app pede apenas permissão para acessar os arquivos que ele mesmo cria no seu Drive (escopo drive.file) e não enxerga o restante do seu Drive.  
   
 O arquivo que você escolher é enviado diretamente do seu aparelho para a Google, sem passar por servidor do desenvolvedor. O app define o arquivo como visível para qualquer pessoa que tiver o link, e você confirma isso antes de cada envio. Você pode remover esse acesso a qualquer momento no próprio Google Drive.  
+  
+Os arquivos enviados ficam numa pasta chamada Taglig, na raiz do seu Drive, e o app lê o conteúdo dessa pasta para mostrar o seu histórico de arquivos. Depois do primeiro login, o app tenta manter a sua conta conectada neste aparelho, para você não precisar entrar de novo a cada uso.  
   
 O app não guarda o seu e-mail nem o token em arquivos próprios. Para encerrar a sessão, toque em Sair no menu. Para revogar a permissão do app, acesse myaccount.google.com/permissions.  
   
@@ -70,7 +72,7 @@ Dúvidas ou pedidos: https://github.com/pmiguelbrilhante-gif/TagCash/issues
 
 ### Privacy Policy
 
-_Last updated: November 24, 2026_
+_Last updated: December 4, 2026_
 
 #### 1. About this policy
 
@@ -91,6 +93,8 @@ Taglig has no servers of its own, does not require registration, shows no ads, a
 These features are used only when you tap Choose file. When you sign in with your Google account, the app receives your email from Google, shown in the menu, and a temporary access token. The app only asks for permission to access files it creates itself in your Drive (the drive.file scope) and cannot see the rest of your Drive.  
   
 The file you choose is sent directly from your device to Google, without passing through any server of the developer. The app sets the file to be visible to anyone with the link, and you confirm this before every upload. You can remove this access at any time in Google Drive itself.  
+  
+Uploaded files are kept in a folder called Taglig at the root of your Drive, and the app reads that folder to show your file history. After the first sign-in, the app tries to keep your account connected on this device so you do not have to sign in again each time.  
   
 The app does not keep your email or the token in its own files. To end the session, tap Sign out in the menu. To revoke the app's permission, visit myaccount.google.com/permissions.  
   
@@ -132,7 +136,7 @@ Questions or requests: https://github.com/pmiguelbrilhante-gif/TagCash/issues
 
 ### Política de Privacidad
 
-_Última actualización: 24/11/2026_
+_Última actualización: 04/12/2026_
 
 #### 1. Sobre esta política
 
@@ -153,6 +157,8 @@ Taglig no tiene servidores propios, no exige registro, no muestra anuncios y no 
 Estas funciones se usan solo cuando tocas Elegir archivo. Al iniciar sesión con tu cuenta de Google, la app recibe de Google tu correo electrónico, que se muestra en el menú, y un token de acceso temporal. La app solo pide permiso para acceder a los archivos que ella misma crea en tu Drive (ámbito drive.file) y no ve el resto de tu Drive.  
   
 El archivo que elijas se envía directamente desde tu dispositivo a Google, sin pasar por ningún servidor del desarrollador. La app establece que el archivo sea visible para cualquier persona con el enlace, y lo confirmas antes de cada envío. Puedes quitar ese acceso en cualquier momento en el propio Google Drive.  
+  
+Los archivos subidos se guardan en una carpeta llamada Taglig en la raíz de tu Drive, y la app lee esa carpeta para mostrar tu historial de archivos. Después del primer inicio de sesión, la app intenta mantener tu cuenta conectada en este dispositivo para que no tengas que iniciar sesión cada vez.  
   
 La app no guarda tu correo ni el token en archivos propios. Para cerrar la sesión, toca Cerrar sesión en el menú. Para revocar el permiso de la app, visita myaccount.google.com/permissions.  
   
