@@ -36,7 +36,7 @@ Para compartilhar um **arquivo**, o app o envia ao **seu Google Drive** e gera o
 
 ### Menu lateral
 
-O ícone de três tracinhos abre as configurações: tema **claro** ou **escuro**, idioma (**Português**, **English** e **Español**), conta Google e a seção **Sobre**, com a Política de Privacidade, os Termos de Uso e a versão do app.
+O ícone de três tracinhos abre as configurações: tema **claro** ou **escuro**, idioma (**Português**, **English** e **Español**), conta Google e a seção **Sobre**, com a [Política de Privacidade](PRIVACY_POLICY.md), os [Termos de Uso](TERMS_OF_USE.md) e a versão do app.
 
 ### O que a outra pessoa vê
 
@@ -54,6 +54,15 @@ O ícone de três tracinhos abre as configurações: tema **claro** ou **escuro*
 - Para enviar arquivos: internet e uma conta Google.
 
 iPhone não pode compartilhar, porque o iOS não permite que apps emulem tags NFC dessa forma. iPhone pode apenas receber, pelo sistema.
+
+## Privacidade e termos de uso
+
+O Taglig não tem servidores próprios, não exige cadastro, não mostra anúncios e não usa ferramentas de análise. Os documentos completos estão em português, inglês e espanhol:
+
+- [Política de Privacidade](PRIVACY_POLICY.md)
+- [Termos de Uso](TERMS_OF_USE.md)
+
+Os mesmos textos estão dentro do app, em **menu lateral → Sobre**.
 
 ## Estrutura do projeto
 
