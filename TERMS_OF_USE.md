@@ -8,7 +8,7 @@ Idiomas / Languages / Idiomas: [Português](#português) · [English](#english) 
 
 ### Termos de Uso
 
-_Última atualização: 04/12/2026_
+_Última atualização: 07/12/2026_
 
 #### 1. Aceitação
 
@@ -16,7 +16,7 @@ Ao usar o Taglig, você concorda com estes termos. Se não concordar, não use o
 
 #### 2. O serviço
 
-O Taglig é uma ferramenta gratuita para compartilhar links por NFC e, opcionalmente, enviar arquivos ao seu Google Drive para gerar um link. O app está em desenvolvimento e pode mudar ou deixar de existir.
+O Taglig é uma ferramenta gratuita para compartilhar links por NFC (incluindo links de contato, e-mail ou localização) e, opcionalmente, enviar arquivos ou anotações em imagem ao seu Google Drive para gerar um link. O app está em desenvolvimento e pode mudar ou deixar de existir.
 
 #### 3. Uso permitido
 
@@ -53,7 +53,7 @@ Estes termos são regidos pelas leis do Brasil.
 #### 11. Contato
 
 Desenvolvedor: Paulo Miguel  
-Dúvidas ou pedidos: https://github.com/pmiguelbrilhante-gif/TagCash/issues
+Dúvidas ou pedidos: pmiguelbrilhante@gmail.com
 
 ---
 
@@ -61,7 +61,7 @@ Dúvidas ou pedidos: https://github.com/pmiguelbrilhante-gif/TagCash/issues
 
 ### Terms of Use
 
-_Last updated: December 4, 2026_
+_Last updated: December 7, 2026_
 
 #### 1. Acceptance
 
@@ -69,7 +69,7 @@ By using Taglig, you agree to these terms. If you do not agree, do not use the a
 
 #### 2. The service
 
-Taglig is a free tool for sharing links over NFC and, optionally, uploading files to your Google Drive to create a link. The app is under development and may change or cease to exist.
+Taglig is a free tool for sharing links over NFC (including contact, email or location links) and, optionally, uploading files or image notes to your Google Drive to create a link. The app is under development and may change or cease to exist.
 
 #### 3. Permitted use
 
@@ -106,7 +106,7 @@ These terms are governed by the laws of Brazil.
 #### 11. Contact
 
 Developer: Paulo Miguel  
-Questions or requests: https://github.com/pmiguelbrilhante-gif/TagCash/issues
+Questions or requests: pmiguelbrilhante@gmail.com
 
 ---
 
@@ -114,7 +114,7 @@ Questions or requests: https://github.com/pmiguelbrilhante-gif/TagCash/issues
 
 ### Términos de Uso
 
-_Última actualización: 04/12/2026_
+_Última actualización: 07/12/2026_
 
 #### 1. Aceptación
 
@@ -122,7 +122,7 @@ Al usar Taglig, aceptas estos términos. Si no estás de acuerdo, no uses la app
 
 #### 2. El servicio
 
-Taglig es una herramienta gratuita para compartir enlaces por NFC y, opcionalmente, subir archivos a tu Google Drive para generar un enlace. La app está en desarrollo y puede cambiar o dejar de existir.
+Taglig es una herramienta gratuita para compartir enlaces por NFC (incluidos enlaces de contacto, correo o ubicación) y, opcionalmente, subir archivos o notas en imagen a tu Google Drive para generar un enlace. La app está en desarrollo y puede cambiar o dejar de existir.
 
 #### 3. Uso permitido
 
@@ -159,4 +159,4 @@ Estos términos se rigen por las leyes de Brasil.
 #### 11. Contacto
 
 Desarrollador: Paulo Miguel  
-Dudas o solicitudes: https://github.com/pmiguelbrilhante-gif/TagCash/issues
+Dudas o solicitudes: pmiguelbrilhante@gmail.com

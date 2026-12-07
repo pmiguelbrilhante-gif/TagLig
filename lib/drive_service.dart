@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -211,26 +212,51 @@ class DriveService extends ChangeNotifier {
   Future<String> enviarEGerarLink(
     PlatformFile arquivo, {
     void Function(double progresso)? aoProgredir,
-  }) {
-    return _comToken((token) => _enviar(token, arquivo, aoProgredir));
-  }
-
-  Future<String> _enviar(
-    String token,
-    PlatformFile arquivo,
-    void Function(double)? aoProgredir,
-  ) async {
+  }) async {
     final tamanho = await arquivo.length();
     if (tamanho == null) {
       throw DriveErro('upload', 'não foi possível ler o tamanho do arquivo');
     }
+    return _comToken(
+      (token) => _enviarStream(
+        token,
+        nome: arquivo.name,
+        tamanho: tamanho,
+        stream: arquivo.readAsByteStream(),
+        aoProgredir: aoProgredir,
+      ),
+    );
+  }
 
+  Future<String> enviarArquivoLocalEGerarLink(
+    File arquivo,
+    String nome, {
+    void Function(double progresso)? aoProgredir,
+  }) async {
+    final tamanho = await arquivo.length();
+    return _comToken(
+      (token) => _enviarStream(
+        token,
+        nome: nome,
+        tamanho: tamanho,
+        stream: arquivo.openRead(),
+        aoProgredir: aoProgredir,
+      ),
+    );
+  }
+
+  Future<String> _enviarStream(
+    String token, {
+    required String nome,
+    required int tamanho,
+    required Stream<List<int>> stream,
+    void Function(double)? aoProgredir,
+  }) async {
     final autorizacao = {'Authorization': 'Bearer $token'};
     final cliente = http.Client();
     try {
       final pasta = await _idDaPasta(cliente, autorizacao);
 
-      // aqui abre uma sessão de envio
       final inicio = await cliente.post(
         Uri.parse(
           'https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable',
@@ -241,7 +267,7 @@ class DriveService extends ChangeNotifier {
           'X-Upload-Content-Length': '$tamanho',
         },
         body: jsonEncode({
-          'name': arquivo.name,
+          'name': nome,
           'parents': [pasta],
         }),
       );
@@ -255,7 +281,7 @@ class DriveService extends ChangeNotifier {
 
       var enviados = 0;
       await envio.sink.addStream(
-        arquivo.readAsByteStream().map((pedaco) {
+        stream.map((pedaco) {
           enviados += pedaco.length;
           aoProgredir?.call(tamanho == 0 ? 1 : enviados / tamanho);
           return pedaco;

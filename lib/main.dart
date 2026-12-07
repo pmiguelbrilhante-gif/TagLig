@@ -1,8 +1,13 @@
+import 'dart:io';
+import 'dart:ui' as ui;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:path_provider/path_provider.dart';
 import 'configuracoes.dart';
 import 'drive_service.dart';
 import 'info_app.dart';
@@ -199,13 +204,21 @@ class _LinkScreenState extends State<LinkScreen> {
     return confirmou == true && mounted;
   }
 
-  /// aqui o app escolhe um arquivo, envia pro drive e já compartilha o link
   Future<void> _enviarArquivo() async {
     if (_enviando) return;
-
     final arquivo = await FilePicker.pickFile();
     if (arquivo == null || !mounted) return;
-    if (!await _confirmarPublico(arquivo.name)) return;
+    await _executarUpload(
+      arquivo.name,
+      (onProgress) => _drive.enviarEGerarLink(arquivo, aoProgredir: onProgress),
+    );
+  }
+
+  Future<void> _executarUpload(
+    String nome,
+    Future<String> Function(void Function(double) onProgress) acaoUpload,
+  ) async {
+    if (!await _confirmarPublico(nome)) return;
 
     if (_compartilhando) await _pararCompartilhamento();
     if (!mounted) return;
@@ -216,15 +229,12 @@ class _LinkScreenState extends State<LinkScreen> {
     });
 
     try {
-      final link = await _drive.enviarEGerarLink(
-        arquivo,
-        aoProgredir: (p) {
-          if (mounted) setState(() => _progresso = p);
-        },
-      );
+      final link = await acaoUpload((p) {
+        if (mounted) setState(() => _progresso = p);
+      });
       if (!mounted) return;
       _urlController.text = link;
-      setState(() => _nomeArquivoEnviado = arquivo.name);
+      setState(() => _nomeArquivoEnviado = nome);
       await _iniciarCompartilhamento();
       if (_historicoAberto) _carregarHistorico();
     } on DriveErro catch (e) {
@@ -540,11 +550,339 @@ class _LinkScreenState extends State<LinkScreen> {
                   ],
                   const SizedBox(height: 4),
                   _secaoHistorico(),
+                  const SizedBox(height: 12),
+                  const Divider(),
+                  const SizedBox(height: 12),
+                  _secaoInformacoes(),
                 ],
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Future<void> _aplicarLinkGerado(String link) async {
+    if (_compartilhando) await _pararCompartilhamento();
+    if (!mounted) return;
+    setState(() => _urlController.text = link);
+  }
+
+  Future<void> _selecionarContato() async {
+    final permissao =
+        await FlutterContacts.permissions.request(PermissionType.read);
+    if (permissao != PermissionStatus.granted &&
+        permissao != PermissionStatus.limited) {
+      _aviso(_c.t('contato_sem_permissao'));
+      return;
+    }
+    final contato = await FlutterContacts.native.showPicker(
+      properties: {ContactProperty.phone},
+    );
+    if (contato == null || !mounted) return;
+
+    final completo = contato.id != null
+        ? await FlutterContacts.get(
+            contato.id!,
+            properties: {ContactProperty.phone},
+          )
+        : null;
+    final telefones = completo?.phones ?? contato.phones;
+    if (telefones.isEmpty) {
+      _aviso(_c.t('contato_sem_numero'));
+      return;
+    }
+
+    final digitos = telefones.first.number.replaceAll(RegExp(r'\D'), '');
+    if (digitos.isEmpty) {
+      _aviso(_c.t('contato_sem_numero'));
+      return;
+    }
+
+    if (!mounted) return;
+    final tipo = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(contato.displayName ?? _c.t('info_contato')),
+        content: Text(_c.t('contato_como_compartilhar')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, 'tel'),
+            child: Text(_c.t('contato_ligacao')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, 'wa'),
+            child: Text(_c.t('contato_whatsapp')),
+          ),
+        ],
+      ),
+    );
+
+    if (tipo == null) return;
+    final link = tipo == 'wa' ? 'https://wa.me/$digitos' : 'tel:+$digitos';
+    await _aplicarLinkGerado(link);
+  }
+
+  Future<void> _abrirDialogoEmail() async {
+    final emailCtrl = TextEditingController();
+    final assuntoCtrl = TextEditingController();
+
+    final link = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(_c.t('email_titulo')),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: emailCtrl,
+              keyboardType: TextInputType.emailAddress,
+              decoration: InputDecoration(
+                border: const OutlineInputBorder(),
+                labelText: _c.t('email_campo'),
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: assuntoCtrl,
+              decoration: InputDecoration(
+                border: const OutlineInputBorder(),
+                labelText: _c.t('email_assunto'),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(_c.t('cancelar')),
+          ),
+          FilledButton(
+            onPressed: () {
+              final email = emailCtrl.text.trim();
+              if (email.isEmpty) return;
+              final assunto = assuntoCtrl.text.trim();
+              final uri = assunto.isEmpty
+                  ? 'mailto:$email'
+                  : 'mailto:$email?subject=${Uri.encodeComponent(assunto)}';
+              Navigator.pop(ctx, uri);
+            },
+            child: Text(_c.t('gerar_link')),
+          ),
+        ],
+      ),
+    );
+
+    emailCtrl.dispose();
+    assuntoCtrl.dispose();
+    if (link != null) await _aplicarLinkGerado(link);
+  }
+
+  Future<void> _abrirDialogoLocalizacao() async {
+    final mapsCtrl = TextEditingController();
+
+    final link = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(_c.t('maps_titulo')),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(_c.t('maps_explica')),
+            const SizedBox(height: 12),
+            TextField(
+              controller: mapsCtrl,
+              keyboardType: TextInputType.url,
+              decoration: InputDecoration(
+                border: const OutlineInputBorder(),
+                labelText: _c.t('maps_campo'),
+                hintText: 'https://maps.app.goo.gl/...',
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(_c.t('cancelar')),
+          ),
+          FilledButton(
+            onPressed: () {
+              final texto = mapsCtrl.text.trim();
+              if (texto.isEmpty) return;
+              final url = texto.contains('://') ? texto : 'https://$texto';
+              Navigator.pop(ctx, url);
+            },
+            child: Text(_c.t('gerar_link')),
+          ),
+        ],
+      ),
+    );
+
+    mapsCtrl.dispose();
+    if (link != null) await _aplicarLinkGerado(link);
+  }
+
+  Future<void> _abrirEditorAnotacao() async {
+    if (_enviando) return;
+    final arquivo = await Navigator.push<File>(
+      context,
+      MaterialPageRoute(builder: (_) => _PaginaAnotacao(config: _c)),
+    );
+    if (arquivo != null && mounted) {
+      final nome = arquivo.path.split(Platform.pathSeparator).last;
+      await _executarUpload(
+        nome,
+        (onProgress) => _drive.enviarArquivoLocalEGerarLink(
+          arquivo,
+          nome,
+          aoProgredir: onProgress,
+        ),
+      );
+    }
+  }
+
+  Widget _secaoInformacoes() {
+    final desabilitado = _enviando;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(_c.t('info_titulo'),
+            style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 4),
+        Text(_c.t('info_explica')),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: desabilitado ? null : _selecionarContato,
+          icon: const Icon(Icons.contacts_outlined),
+          label: Text(_c.t('info_contato')),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: desabilitado ? null : _abrirDialogoEmail,
+          icon: const Icon(Icons.email_outlined),
+          label: Text(_c.t('info_email')),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: desabilitado ? null : _abrirDialogoLocalizacao,
+          icon: const Icon(Icons.location_on_outlined),
+          label: Text(_c.t('info_localizacao')),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: desabilitado ? null : _abrirEditorAnotacao,
+          icon: const Icon(Icons.note_alt_outlined),
+          label: Text(_c.t('info_anotacao')),
+        ),
+      ],
+    );
+  }
+}
+
+class _PaginaAnotacao extends StatefulWidget {
+  const _PaginaAnotacao({required this.config});
+
+  final Configuracoes config;
+
+  @override
+  State<_PaginaAnotacao> createState() => _PaginaAnotacaoState();
+}
+
+class _PaginaAnotacaoState extends State<_PaginaAnotacao> {
+  final TextEditingController _notaController = TextEditingController();
+  final GlobalKey _chaveCaptura = GlobalKey();
+  bool _gerando = false;
+
+  @override
+  void dispose() {
+    _notaController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _gerarPngERetornar() async {
+    final texto = _notaController.text.trim();
+    if (texto.isEmpty) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(widget.config.t('nota_vazia'))));
+      return;
+    }
+
+    FocusScope.of(context).unfocus();
+    setState(() => _gerando = true);
+    await Future.delayed(const Duration(milliseconds: 80));
+
+    try {
+      final boundary = _chaveCaptura.currentContext?.findRenderObject()
+          as RenderRepaintBoundary?;
+      if (boundary == null) return;
+
+      final imagem = await boundary.toImage(pixelRatio: 2.5);
+      final byteData = await imagem.toByteData(format: ui.ImageByteFormat.png);
+      if (byteData == null) return;
+
+      final baseDir = await getApplicationDocumentsDirectory();
+      final pasta = Directory('${baseDir.path}/Taglig');
+      if (!await pasta.exists()) await pasta.create(recursive: true);
+
+      final nome = 'nota_${DateTime.now().millisecondsSinceEpoch}.png';
+      final arquivoLocal = File('${pasta.path}/$nome');
+      await arquivoLocal.writeAsBytes(byteData.buffer.asUint8List());
+
+      if (!mounted) return;
+      Navigator.pop(context, arquivoLocal);
+    } finally {
+      if (mounted) setState(() => _gerando = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.config;
+    return Scaffold(
+      appBar: AppBar(title: Text(c.t('nota_titulo'))),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: RepaintBoundary(
+                  key: _chaveCaptura,
+                  child: Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF111111),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.white12),
+                    ),
+                    child: TextField(
+                      controller: _notaController,
+                      maxLines: null,
+                      expands: true,
+                      style: const TextStyle(color: Colors.white, fontSize: 18),
+                      decoration: InputDecoration(
+                        border: InputBorder.none,
+                        hintText: c.t('nota_dica'),
+                        hintStyle: const TextStyle(color: Colors.white38),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: _gerando ? null : _gerarPngERetornar,
+                icon: const Icon(Icons.check),
+                label: Text(c.t('nota_enviar')),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

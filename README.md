@@ -34,6 +34,15 @@ Para compartilhar um **arquivo**, o app o envia ao **seu Google Drive** e gera o
 
 > O arquivo fica no **seu** Drive e acessível a quem tiver o link. Para remover o acesso, apague o arquivo ou mude o compartilhamento dele no Drive.
 
+### Compartilhar informações
+
+Na seção **Compartilhar informações**, você também pode gerar links rápidos ou anotações sem sair do app:
+
+- **Contato (WhatsApp / Ligação):** abre sua agenda para escolher um contato pelo nome e gera um link `https://wa.me/...` ou `tel:...`.
+- **E-mail:** monta um link `mailto:...` com destinatário e assunto opcional.
+- **Localização (Google Maps):** permite colar o link compartilhado do Google Maps direto no campo **Link**.
+- **Anotação em imagem:** abre um editor de texto no próprio app, salva a nota como imagem `.png` e envia ao seu Google Drive para compartilhar por NFC.
+
 ### Menu lateral
 
 O ícone de três tracinhos abre as configurações: tema **claro** ou **escuro**, idioma (**Português**, **English** e **Español**), conta Google e a seção **Sobre**, com a [Política de Privacidade](PRIVACY_POLICY.md), os [Termos de Uso](TERMS_OF_USE.md) e a versão do app.

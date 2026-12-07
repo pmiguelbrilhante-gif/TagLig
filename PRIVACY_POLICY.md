@@ -8,11 +8,11 @@ Idiomas / Languages / Idiomas: [Português](#português) · [English](#english) 
 
 ### Política de Privacidade
 
-_Última atualização: 04/12/2026_
+_Última atualização: 07/12/2026_
 
 #### 1. Sobre esta política
 
-Esta política explica como o Taglig trata informações. O Taglig compartilha links entre celulares por NFC e, se você quiser, envia um arquivo para o seu próprio Google Drive para gerar um link. O desenvolvedor é Paulo Miguel.
+Esta política explica como o Taglig trata informações. O Taglig compartilha links entre celulares por NFC (incluindo links gerados a partir de contatos, e-mail ou localização) e, se você quiser, envia arquivos ou anotações convertidas em imagem para o seu próprio Google Drive para gerar um link. O desenvolvedor é Paulo Miguel.
 
 #### 2. O que o Taglig não faz
 
@@ -20,13 +20,15 @@ O Taglig não tem servidores próprios, não exige cadastro, não exibe anúncio
 
 #### 3. Informações usadas no seu aparelho
 
-- Link digitado: fica apenas na memória do app enquanto você compartilha e deixa de ser entregue quando você para o compartilhamento ou fecha o app. Ele não é gravado em armazenamento permanente.  
+- Link digitado ou gerado: fica apenas na memória do app enquanto você compartilha e deixa de ser entregue quando você para o compartilhamento ou fecha o app. Ele não é gravado em armazenamento permanente.  
+- Contatos selecionados: quando você escolhe compartilhar um contato, o app lê apenas o número do contato escolhido para montar o link de WhatsApp ou ligação no seu aparelho, sem enviar sua agenda a lugar nenhum.  
+- Anotações em imagem: quando você cria uma anotação, ela é convertida em imagem PNG e salva localmente na pasta do app antes de ser enviada ao seu Google Drive.  
 - Preferências: o tema e o idioma escolhidos são guardados somente no seu aparelho.  
 - NFC: enquanto o compartilhamento está ativo, qualquer aparelho que encostar no seu pode ler o link. Compartilhe apenas links que você quer que a outra pessoa receba.
 
 #### 4. Login com Google e Google Drive
 
-Essas funções só são usadas quando você toca em Escolher arquivo. Ao entrar com a sua conta Google, o app recebe da Google o seu e-mail, mostrado no menu, e um token de acesso temporário. O app pede apenas permissão para acessar os arquivos que ele mesmo cria no seu Drive (escopo drive.file) e não enxerga o restante do seu Drive.  
+Essas funções só são usadas quando você toca em Escolher arquivo ou envia uma anotação em imagem. Ao entrar com a sua conta Google, o app recebe da Google o seu e-mail, mostrado no menu, e um token de acesso temporário. O app pede apenas permissão para acessar os arquivos que ele mesmo cria no seu Drive (escopo drive.file) e não enxerga o restante do seu Drive.  
   
 O arquivo que você escolher é enviado diretamente do seu aparelho para a Google, sem passar por servidor do desenvolvedor. O app define o arquivo como visível para qualquer pessoa que tiver o link, e você confirma isso antes de cada envio. Você pode remover esse acesso a qualquer momento no próprio Google Drive.  
   
@@ -44,8 +46,9 @@ O Taglig não vende nem compartilha informações com terceiros. Os únicos serv
 
 - NFC: para entregar o link ao outro celular.  
 - Internet: para entrar com a conta Google e enviar o arquivo ao Drive.  
+- Contatos: solicitada apenas quando você escolhe compartilhar um contato da agenda como link de WhatsApp ou ligação.  
   
-O app não acessa a sua localização, contatos, câmera nem microfone.
+O app não acessa a sua localização via GPS, câmera nem microfone.
 
 #### 7. Seus direitos e como apagar seus dados
 
@@ -64,7 +67,7 @@ Esta política pode ser atualizada. A data da última atualização aparece no t
 #### 10. Contato
 
 Desenvolvedor: Paulo Miguel  
-Dúvidas ou pedidos: https://github.com/pmiguelbrilhante-gif/TagCash/issues
+Dúvidas ou pedidos: pmiguelbrilhante@gmail.com
 
 ---
 
@@ -72,11 +75,11 @@ Dúvidas ou pedidos: https://github.com/pmiguelbrilhante-gif/TagCash/issues
 
 ### Privacy Policy
 
-_Last updated: December 4, 2026_
+_Last updated: December 7, 2026_
 
 #### 1. About this policy
 
-This policy explains how Taglig handles information. Taglig shares links between phones over NFC and, if you choose, uploads a file to your own Google Drive to create a link. The developer is Paulo Miguel.
+This policy explains how Taglig handles information. Taglig shares links between phones over NFC (including links generated from contacts, email or location) and, if you choose, uploads files or notes converted to images to your own Google Drive to create a link. The developer is Paulo Miguel.
 
 #### 2. What Taglig does not do
 
@@ -84,13 +87,15 @@ Taglig has no servers of its own, does not require registration, shows no ads, a
 
 #### 3. Information used on your device
 
-- Typed link: kept only in the app's memory while you share, and no longer delivered once you stop sharing or close the app. It is not saved to permanent storage.  
+- Typed or generated link: kept only in the app's memory while you share, and no longer delivered once you stop sharing or close the app. It is not saved to permanent storage.  
+- Selected contacts: when you choose to share a contact, the app reads only the chosen contact's phone number to build a WhatsApp or call link on your device, without sending your contacts anywhere.  
+- Image notes: when you create a note, it is converted into a PNG image and saved locally in the app's folder before being uploaded to your Google Drive.  
 - Preferences: the theme and language you choose are stored only on your device.  
 - NFC: while sharing is active, any device that touches yours can read the link. Share only links you want the other person to receive.
 
 #### 4. Google sign-in and Google Drive
 
-These features are used only when you tap Choose file. When you sign in with your Google account, the app receives your email from Google, shown in the menu, and a temporary access token. The app only asks for permission to access files it creates itself in your Drive (the drive.file scope) and cannot see the rest of your Drive.  
+These features are used only when you tap Choose file or upload an image note. When you sign in with your Google account, the app receives your email from Google, shown in the menu, and a temporary access token. The app only asks for permission to access files it creates itself in your Drive (the drive.file scope) and cannot see the rest of your Drive.  
   
 The file you choose is sent directly from your device to Google, without passing through any server of the developer. The app sets the file to be visible to anyone with the link, and you confirm this before every upload. You can remove this access at any time in Google Drive itself.  
   
@@ -108,8 +113,9 @@ Taglig does not sell or share information with third parties. The only services 
 
 - NFC: to deliver the link to the other phone.  
 - Internet: to sign in with your Google account and upload the file to Drive.  
+- Contacts: requested only when you choose to share a contact from your address book as a WhatsApp or call link.  
   
-The app does not access your location, contacts, camera or microphone.
+The app does not access your GPS location, camera or microphone.
 
 #### 7. Your rights and how to delete your data
 
@@ -128,7 +134,7 @@ This policy may be updated. The date of the last update appears at the top, and 
 #### 10. Contact
 
 Developer: Paulo Miguel  
-Questions or requests: https://github.com/pmiguelbrilhante-gif/TagCash/issues
+Questions or requests: pmiguelbrilhante@gmail.com
 
 ---
 
@@ -136,11 +142,11 @@ Questions or requests: https://github.com/pmiguelbrilhante-gif/TagCash/issues
 
 ### Política de Privacidad
 
-_Última actualización: 04/12/2026_
+_Última actualización: 07/12/2026_
 
 #### 1. Sobre esta política
 
-Esta política explica cómo Taglig trata la información. Taglig comparte enlaces entre teléfonos por NFC y, si lo deseas, sube un archivo a tu propio Google Drive para generar un enlace. El desarrollador es Paulo Miguel.
+Esta política explica cómo Taglig trata la información. Taglig comparte enlaces entre teléfonos por NFC (incluidos enlaces generados a partir de contactos, correo o ubicación) y, si lo deseas, sube archivos o notas convertidas en imagen a tu propio Google Drive para generar un enlace. El desarrollador es Paulo Miguel.
 
 #### 2. Lo que Taglig no hace
 
@@ -148,13 +154,15 @@ Taglig no tiene servidores propios, no exige registro, no muestra anuncios y no 
 
 #### 3. Información usada en tu dispositivo
 
-- Enlace escrito: se mantiene solo en la memoria de la app mientras compartes y deja de entregarse cuando detienes el uso compartido o cierras la app. No se guarda en almacenamiento permanente.  
+- Enlace escrito o generado: se mantiene solo en la memoria de la app mientras compartes y deja de entregarse cuando detienes el uso compartido o cierras la app. No se guarda en almacenamiento permanente.  
+- Contactos seleccionados: cuando eliges compartir un contacto, la app lee solo el número del contacto elegido para crear el enlace de WhatsApp o llamada en tu dispositivo, sin enviar tu agenda a ningún sitio.  
+- Notas en imagen: cuando creas una nota, se convierte en una imagen PNG y se guarda localmente en la carpeta de la app antes de subirse a tu Google Drive.  
 - Preferencias: el tema y el idioma elegidos se guardan solo en tu dispositivo.  
 - NFC: mientras el uso compartido está activo, cualquier dispositivo que toque el tuyo puede leer el enlace. Comparte solo enlaces que quieras que la otra persona reciba.
 
 #### 4. Inicio de sesión con Google y Google Drive
 
-Estas funciones se usan solo cuando tocas Elegir archivo. Al iniciar sesión con tu cuenta de Google, la app recibe de Google tu correo electrónico, que se muestra en el menú, y un token de acceso temporal. La app solo pide permiso para acceder a los archivos que ella misma crea en tu Drive (ámbito drive.file) y no ve el resto de tu Drive.  
+Estas funciones se usan solo cuando tocas Elegir archivo o subes una nota en imagen. Al iniciar sesión con tu cuenta de Google, la app recibe de Google tu correo electrónico, que se muestra en el menú, y un token de acceso temporal. La app solo pide permiso para acceder a los archivos que ella misma crea en tu Drive (ámbito drive.file) y no ve el resto de tu Drive.  
   
 El archivo que elijas se envía directamente desde tu dispositivo a Google, sin pasar por ningún servidor del desarrollador. La app establece que el archivo sea visible para cualquier persona con el enlace, y lo confirmas antes de cada envío. Puedes quitar ese acceso en cualquier momento en el propio Google Drive.  
   
@@ -172,8 +180,9 @@ Taglig no vende ni comparte información con terceros. Los únicos servicios inv
 
 - NFC: para entregar el enlace al otro teléfono.  
 - Internet: para iniciar sesión con tu cuenta de Google y subir el archivo a Drive.  
+- Contactos: se solicita solo cuando eliges compartir un contacto de tu agenda como enlace de WhatsApp o llamada.  
   
-La app no accede a tu ubicación, contactos, cámara ni micrófono.
+La app no accede a tu ubicación GPS, cámara ni micrófono.
 
 #### 7. Tus derechos y cómo borrar tus datos
 
@@ -192,4 +201,4 @@ Esta política puede actualizarse. La fecha de la última actualización aparece
 #### 10. Contacto
 
 Desarrollador: Paulo Miguel  
-Dudas o solicitudes: https://github.com/pmiguelbrilhante-gif/TagCash/issues
+Dudas o solicitudes: pmiguelbrilhante@gmail.com
