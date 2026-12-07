@@ -31,7 +31,7 @@ class TagligApp extends StatelessWidget {
       listenable: config,
       builder: (context, _) {
         return MaterialApp(
-          title: 'Taglig',
+          title: 'TagLig',
           debugShowCheckedModeBanner: false,
           themeMode: config.tema,
           theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.blue),
@@ -463,7 +463,7 @@ class _LinkScreenState extends State<LinkScreen> {
             const SizedBox(height: 12),
             const Divider(),
             const SizedBox(height: 8),
-            Text('Taglig', style: textos.titleSmall),
+            Text('TagLig', style: textos.titleSmall),
             if (_versao.isNotEmpty)
               Text('${_c.t('versao')} $_versao', style: textos.bodySmall),
             Text('© ${DateTime.now().year} $nomeDesenvolvedor',
@@ -477,7 +477,7 @@ class _LinkScreenState extends State<LinkScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Taglig'), centerTitle: true),
+      appBar: AppBar(title: const Text('TagLig'), centerTitle: true),
       drawer: _menuLateral(),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -825,7 +825,7 @@ class _PaginaAnotacaoState extends State<_PaginaAnotacao> {
       if (byteData == null) return;
 
       final baseDir = await getApplicationDocumentsDirectory();
-      final pasta = Directory('${baseDir.path}/Taglig');
+      final pasta = Directory('${baseDir.path}/TagLig');
       if (!await pasta.exists()) await pasta.create(recursive: true);
 
       final nome = 'nota_${DateTime.now().millisecondsSinceEpoch}.png';
