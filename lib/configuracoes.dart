@@ -47,7 +47,6 @@ class Configuracoes extends ChangeNotifier {
     await _prefs.setString('idioma', codigo);
   }
 
-  /// cai pro inglês (só se faltar a chave)
   String t(String chave) =>
       _textos[_idioma]?[chave] ?? _textos['en']![chave] ?? chave;
 
@@ -101,9 +100,9 @@ class Configuracoes extends ChangeNotifier {
       'aviso_erro': 'Erro ao preparar o NFC.',
       'info_titulo': 'Compartilhar informações',
       'info_explica': 'Gere links de contato, e-mail, localização ou crie uma anotação em imagem.',
-      'info_contato': 'Contato (WhatsApp / Ligação)',
+      'info_contato': 'Contato (WhatsApp)',
       'info_email': 'E-mail',
-      'info_localizacao': 'Localização (Google Maps)',
+      'info_localizacao': 'Localização (Maps)',
       'info_anotacao': 'Anotação em imagem',
       'contato_sem_permissao': 'Permissão de contatos negada.',
       'contato_sem_numero': 'Este contato não possui número salvo.',
@@ -170,9 +169,9 @@ class Configuracoes extends ChangeNotifier {
       'aviso_erro': 'Error preparing NFC.',
       'info_titulo': 'Share information',
       'info_explica': 'Generate contact, email, or location links, or create an image note.',
-      'info_contato': 'Contact (WhatsApp / Call)',
+      'info_contato': 'Contact (WhatsApp)',
       'info_email': 'Email',
-      'info_localizacao': 'Location (Google Maps)',
+      'info_localizacao': 'Location (Maps)',
       'info_anotacao': 'Image note',
       'contato_sem_permissao': 'Contacts permission denied.',
       'contato_sem_numero': 'This contact has no saved phone number.',
@@ -240,9 +239,9 @@ class Configuracoes extends ChangeNotifier {
       'aviso_erro': 'Error al preparar el NFC.',
       'info_titulo': 'Compartir información',
       'info_explica': 'Genera enlaces de contacto, correo o ubicación, o crea una nota en imagen.',
-      'info_contato': 'Contacto (WhatsApp / Llamada)',
+      'info_contato': 'Contacto (WhatsApp)',
       'info_email': 'Correo electrónico',
-      'info_localizacao': 'Ubicación (Google Maps)',
+      'info_localizacao': 'Ubicación (Maps)',
       'info_anotacao': 'Nota en imagen',
       'contato_sem_permissao': 'Permiso de contactos denegado.',
       'contato_sem_numero': 'Este contacto no tiene ningún número guardado.',

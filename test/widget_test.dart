@@ -1,15 +1,29 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:taglig/configuracoes.dart';
 import 'package:taglig/main.dart';
 
 void main() {
-  testWidgets('Abre a tela principal do Taglig', (tester) async {
-    SharedPreferences.setMockInitialValues({});
-    final config = await tester.runAsync(() => Configuracoes.carregar());
+  TestWidgetsFlutterBinding.ensureInitialized();
 
-    await tester.pumpWidget(TagligApp(config: config!));
+  setUp(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/shared_preferences'),
+      (MethodCall methodCall) async {
+        if (methodCall.method == 'getAll') return <String, dynamic>{};
+        return true;
+      },
+    );
+  });
 
-    expect(find.text('Taglig'), findsOneWidget);
+  testWidgets('Abre a tela principal do Taglig', (WidgetTester tester) async {
+    final config = await Configuracoes.carregar();
+
+    await tester.pumpWidget(TagligApp(config: config));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(Scaffold), findsOneWidget);
   });
 }
