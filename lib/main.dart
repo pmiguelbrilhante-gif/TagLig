@@ -594,34 +594,23 @@ class _LinkScreenState extends State<LinkScreen> {
       return;
     }
 
-    final digitos = telefones.first.number.replaceAll(RegExp(r'\D'), '');
+    final bruto = telefones.first.number.trim();
+    var digitos = bruto.replaceAll(RegExp(r'\D'), '');
     if (digitos.isEmpty) {
       _aviso(_c.t('contato_sem_numero'));
       return;
     }
 
-    if (!mounted) return;
-    final tipo = await showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(contato.displayName ?? _c.t('info_contato')),
-        content: Text(_c.t('contato_como_compartilhar')),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, 'tel'),
-            child: Text(_c.t('contato_ligacao')),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, 'wa'),
-            child: Text(_c.t('contato_whatsapp')),
-          ),
-        ],
-      ),
-    );
+    if (!bruto.startsWith('+')) {
+      if (digitos.startsWith('0') && (digitos.length == 11 || digitos.length == 12)) {
+        digitos = digitos.substring(1);
+      }
+      if (digitos.length == 10 || digitos.length == 11) {
+        digitos = '55$digitos';
+      }
+    }
 
-    if (tipo == null) return;
-    final link = tipo == 'wa' ? 'https://wa.me/$digitos' : 'tel:+$digitos';
-    await _aplicarLinkGerado(link);
+    await _aplicarLinkGerado('https://wa.me/$digitos');
   }
 
   Future<void> _abrirDialogoEmail() async {
