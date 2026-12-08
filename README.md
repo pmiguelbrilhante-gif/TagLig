@@ -38,7 +38,7 @@ Para compartilhar um **arquivo**, o app o envia ao **seu Google Drive** e gera o
 
 Na seção **Compartilhar informações**, você também pode gerar links rápidos ou anotações sem sair do app:
 
-- **Contato (WhatsApp / Ligação):** abre sua agenda para escolher um contato pelo nome e gera um link `https://wa.me/...` ou `tel:...`.
+- **Contato (WhatsApp):** abre sua agenda para escolher um contato pelo nome e gera um link `https://wa.me/...` (adicionando automaticamente o DDI `55` para números locais brasileiros sem código de país).
 - **E-mail:** monta um link `mailto:...` com destinatário e assunto opcional.
 - **Localização (Google Maps):** permite colar o link compartilhado do Google Maps direto no campo **Link**.
 - **Anotação em imagem:** abre um editor de texto no próprio app, salva a nota como imagem `.png` e envia ao seu Google Drive para compartilhar por NFC.

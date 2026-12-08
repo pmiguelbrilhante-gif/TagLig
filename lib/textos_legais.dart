@@ -28,7 +28,7 @@ class TextosLegais {
     'pt':
     DocumentoLegal(
       titulo: 'Política de Privacidade',
-      atualizado: 'Última atualização: 07/12/2026',
+      atualizado: 'Última atualização: 08/12/2026',
       secoes: [
         SecaoLegal('1. Sobre esta política', 'Esta política explica como o Taglig trata informações. O Taglig compartilha links entre celulares por NFC (incluindo links gerados a partir de contatos, e-mail ou localização) e, se você quiser, envia arquivos ou anotações convertidas em imagem para o seu próprio Google Drive para gerar um link. O desenvolvedor é Paulo Miguel.'),
         SecaoLegal('2. O que o Taglig não faz', 'O Taglig não tem servidores próprios, não exige cadastro, não exibe anúncios e não usa ferramentas de análise ou rastreamento. O desenvolvedor não recebe nem armazena os seus dados.'),
@@ -45,7 +45,7 @@ class TextosLegais {
     'en':
     DocumentoLegal(
       titulo: 'Privacy Policy',
-      atualizado: 'Last updated: December 7, 2026',
+      atualizado: 'Last updated: December 8, 2026',
       secoes: [
         SecaoLegal('1. About this policy', 'This policy explains how Taglig handles information. Taglig shares links between phones over NFC (including links generated from contacts, email or location) and, if you choose, uploads files or notes converted to images to your own Google Drive to create a link. The developer is Paulo Miguel.'),
         SecaoLegal('2. What Taglig does not do', 'Taglig has no servers of its own, does not require registration, shows no ads, and uses no analytics or tracking tools. The developer does not receive or store your data.'),
@@ -62,7 +62,7 @@ class TextosLegais {
     'es':
     DocumentoLegal(
       titulo: 'Política de Privacidad',
-      atualizado: 'Última actualización: 07/12/2026',
+      atualizado: 'Última actualización: 08/12/2026',
       secoes: [
         SecaoLegal('1. Sobre esta política', 'Esta política explica cómo Taglig trata la información. Taglig comparte enlaces entre teléfonos por NFC (incluidos enlaces generados a partir de contactos, correo o ubicación) y, si lo deseas, sube archivos o notas convertidas en imagen a tu propio Google Drive para generar un enlace. El desarrollador es Paulo Miguel.'),
         SecaoLegal('2. Lo que Taglig no hace', 'Taglig no tiene servidores propios, no exige registro, no muestra anuncios y no usa herramientas de análisis ni de seguimiento. El desarrollador no recibe ni almacena tus datos.'),

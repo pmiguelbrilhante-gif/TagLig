@@ -8,7 +8,7 @@ Idiomas / Languages / Idiomas: [Português](#português) · [English](#english) 
 
 ### Política de Privacidade
 
-_Última atualização: 07/12/2026_
+_Última atualização: 08/12/2026_
 
 #### 1. Sobre esta política
 
@@ -21,7 +21,7 @@ O Taglig não tem servidores próprios, não exige cadastro, não exibe anúncio
 #### 3. Informações usadas no seu aparelho
 
 - Link digitado ou gerado: fica apenas na memória do app enquanto você compartilha e deixa de ser entregue quando você para o compartilhamento ou fecha o app. Ele não é gravado em armazenamento permanente.  
-- Contatos selecionados: quando você escolhe compartilhar um contato, o app lê apenas o número do contato escolhido para montar o link de WhatsApp ou ligação no seu aparelho, sem enviar sua agenda a lugar nenhum.  
+- Contatos selecionados: quando você escolhe compartilhar um contato, o app lê apenas o número do contato escolhido para montar o link de WhatsApp no seu aparelho, sem enviar sua agenda a lugar nenhum.  
 - Anotações em imagem: quando você cria uma anotação, ela é convertida em imagem PNG e salva localmente na pasta do app antes de ser enviada ao seu Google Drive.  
 - Preferências: o tema e o idioma escolhidos são guardados somente no seu aparelho.  
 - NFC: enquanto o compartilhamento está ativo, qualquer aparelho que encostar no seu pode ler o link. Compartilhe apenas links que você quer que a outra pessoa receba.
@@ -46,7 +46,7 @@ O Taglig não vende nem compartilha informações com terceiros. Os únicos serv
 
 - NFC: para entregar o link ao outro celular.  
 - Internet: para entrar com a conta Google e enviar o arquivo ao Drive.  
-- Contatos: solicitada apenas quando você escolhe compartilhar um contato da agenda como link de WhatsApp ou ligação.  
+- Contatos: solicitada apenas quando você escolhe compartilhar um contato da agenda como link de WhatsApp.  
   
 O app não acessa a sua localização via GPS, câmera nem microfone.
 
@@ -75,7 +75,7 @@ Dúvidas ou pedidos: pmiguelbrilhante@gmail.com
 
 ### Privacy Policy
 
-_Last updated: December 7, 2026_
+_Last updated: December 8, 2026_
 
 #### 1. About this policy
 
@@ -88,7 +88,7 @@ Taglig has no servers of its own, does not require registration, shows no ads, a
 #### 3. Information used on your device
 
 - Typed or generated link: kept only in the app's memory while you share, and no longer delivered once you stop sharing or close the app. It is not saved to permanent storage.  
-- Selected contacts: when you choose to share a contact, the app reads only the chosen contact's phone number to build a WhatsApp or call link on your device, without sending your contacts anywhere.  
+- Selected contacts: when you choose to share a contact, the app reads only the chosen contact's phone number to build a WhatsApp link on your device, without sending your contacts anywhere.  
 - Image notes: when you create a note, it is converted into a PNG image and saved locally in the app's folder before being uploaded to your Google Drive.  
 - Preferences: the theme and language you choose are stored only on your device.  
 - NFC: while sharing is active, any device that touches yours can read the link. Share only links you want the other person to receive.
@@ -113,7 +113,7 @@ Taglig does not sell or share information with third parties. The only services 
 
 - NFC: to deliver the link to the other phone.  
 - Internet: to sign in with your Google account and upload the file to Drive.  
-- Contacts: requested only when you choose to share a contact from your address book as a WhatsApp or call link.  
+- Contacts: requested only when you choose to share a contact from your address book as a WhatsApp link.  
   
 The app does not access your GPS location, camera or microphone.
 
@@ -142,7 +142,7 @@ Questions or requests: pmiguelbrilhante@gmail.com
 
 ### Política de Privacidad
 
-_Última actualización: 07/12/2026_
+_Última actualización: 08/12/2026_
 
 #### 1. Sobre esta política
 
@@ -155,7 +155,7 @@ Taglig no tiene servidores propios, no exige registro, no muestra anuncios y no 
 #### 3. Información usada en tu dispositivo
 
 - Enlace escrito o generado: se mantiene solo en la memoria de la app mientras compartes y deja de entregarse cuando detienes el uso compartido o cierras la app. No se guarda en almacenamiento permanente.  
-- Contactos seleccionados: cuando eliges compartir un contacto, la app lee solo el número del contacto elegido para crear el enlace de WhatsApp o llamada en tu dispositivo, sin enviar tu agenda a ningún sitio.  
+- Contactos seleccionados: cuando eliges compartir un contacto, la app lee solo el número del contacto elegido para crear el enlace de WhatsApp en tu dispositivo, sin enviar tu agenda a ningún sitio.  
 - Notas en imagen: cuando creas una nota, se convierte en una imagen PNG y se guarda localmente en la carpeta de la app antes de subirse a tu Google Drive.  
 - Preferencias: el tema y el idioma elegidos se guardan solo en tu dispositivo.  
 - NFC: mientras el uso compartido está activo, cualquier dispositivo que toque el tuyo puede leer el enlace. Comparte solo enlaces que quieras que la otra persona reciba.
@@ -180,7 +180,7 @@ Taglig no vende ni comparte información con terceros. Los únicos servicios inv
 
 - NFC: para entregar el enlace al otro teléfono.  
 - Internet: para iniciar sesión con tu cuenta de Google y subir el archivo a Drive.  
-- Contactos: se solicita solo cuando eliges compartir un contacto de tu agenda como enlace de WhatsApp o llamada.  
+- Contactos: se solicita solo cuando eliges compartir un contacto de tu agenda como enlace de WhatsApp.  
   
 La app no accede a tu ubicación GPS, cámara ni micrófono.
 
